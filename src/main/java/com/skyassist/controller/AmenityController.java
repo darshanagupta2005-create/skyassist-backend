@@ -31,18 +31,4 @@ public class AmenityController {
             "route", List.of()
         );
     }
-
-    // ADD THIS METHOD TO HANDLE GET /api/flight
-    @GetMapping("/flight")
-    public Map<String, Object> getFlight(@RequestParam(defaultValue = "SQ 423") String flightNumber) {
-        return Map.of(
-            "flightNumber", flightNumber,
-            "airline", "Singapore Airlines",
-            "status", "On Time",
-            "gate", "B7",
-            "terminal", "T3",
-            "departureTime", "14:30",
-            "arrivalTime", "18:45"
-        );
-    }
 }
