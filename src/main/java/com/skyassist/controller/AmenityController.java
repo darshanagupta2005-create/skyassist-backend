@@ -18,9 +18,18 @@ public class AmenityController {
     }
 
     @GetMapping("/amenity")
-    public List<Map<String, Object>> findAmenity(
-            @RequestParam String type) {
-
+    public List<Map<String, Object>> findAmenity(@RequestParam String type) {
         return amenityService.findAmenities(type);
+    }
+
+    // ADD THIS METHOD TO HANDLE POST /api/ask
+    @PostMapping("/ask")
+    public Map<String, Object> ask(@RequestBody Map<String, Object> payload) {
+        String question = (String) payload.getOrDefault("question", "");
+        return Map.of(
+            "response", "Here are the details for your request: " + question,
+            "markers", List.of(),
+            "route", List.of()
+        );
     }
 }
